@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" font-family="Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto">
       <path d="M0,0 L6.5,3 L0,6 Z" fill="#2563eb"/>
@@ -8,11 +8,11 @@
     </marker>
   </defs>
 
-  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect width="1180" height="620" fill="#ffffff"/>
 
   <!-- ===== Host machine ===== -->
-  <rect x="24" y="24" width="812" height="512" rx="20" fill="#ffffff" stroke="#bcd6f5" stroke-width="2"/>
-  <text x="48" y="518" fill="#1d4ed8" font-size="18" font-weight="bold">Host machine</text>
+  <rect x="24" y="24" width="884" height="540" rx="20" fill="#ffffff" stroke="#bcd6f5" stroke-width="2"/>
+  <text x="48" y="548" fill="#1d4ed8" font-size="18" font-weight="bold">Host machine</text>
 
   <!-- Workspace directories -->
   <rect x="48" y="250" width="150" height="66" rx="10" fill="#e8f1fe" stroke="#bcd6f5"/>
@@ -21,82 +21,82 @@
   <path d="M198,283 L232,283" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
 
   <!-- microVM-based sandbox -->
-  <rect x="236" y="70" width="336" height="362" rx="14" fill="#f7fbff" stroke="#9dc0ef" stroke-width="1.5"/>
-  <text x="256" y="98" fill="#1d4ed8" font-size="14" font-weight="bold">microVM-based sandbox</text>
+  <rect x="236" y="76" width="330" height="372" rx="14" fill="#f7fbff" stroke="#9dc0ef" stroke-width="1.5"/>
+  <text x="252" y="104" fill="#1d4ed8" font-size="14" font-weight="bold">microVM-based sandbox</text>
 
   <!-- container (dotted) -->
-  <rect x="256" y="112" width="296" height="176" rx="10" fill="none" stroke="#9dc0ef" stroke-width="1.3" stroke-dasharray="4 4"/>
-  <text x="544" y="130" text-anchor="end" fill="#6b8fc0" font-size="11">container</text>
+  <rect x="252" y="118" width="298" height="176" rx="10" fill="none" stroke="#9dc0ef" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="540" y="136" text-anchor="end" fill="#6b8fc0" font-size="11">container</text>
 
   <!-- Claude Code agent -->
-  <rect x="280" y="140" width="248" height="46" rx="8" fill="#ffffff" stroke="#bcd6f5"/>
-  <text x="404" y="168" text-anchor="middle" fill="#0f2a4a" font-size="13">Claude Code agent</text>
+  <rect x="272" y="146" width="250" height="46" rx="8" fill="#ffffff" stroke="#bcd6f5"/>
+  <text x="397" y="174" text-anchor="middle" fill="#0f2a4a" font-size="13">Claude Code agent</text>
 
   <!-- bedrock mixin -->
-  <rect x="280" y="214" width="248" height="58" rx="8" fill="#e8f1fe" stroke="#bcd6f5"/>
-  <text x="404" y="238" text-anchor="middle" fill="#0f2a4a" font-size="13">AWS Bedrock mixin</text>
-  <text x="404" y="257" text-anchor="middle" fill="#33475b" font-size="11">kind: mixin</text>
-  <path d="M404,186 L404,212" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <rect x="272" y="220" width="250" height="58" rx="8" fill="#e8f1fe" stroke="#bcd6f5"/>
+  <text x="397" y="244" text-anchor="middle" fill="#0f2a4a" font-size="13">AWS Bedrock mixin</text>
+  <text x="397" y="263" text-anchor="middle" fill="#33475b" font-size="11">kind: mixin</text>
+  <path d="M397,192 L397,218" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
 
   <!-- kit env -->
-  <rect x="256" y="300" width="296" height="120" rx="10" fill="#ffffff" stroke="#bcd6f5"/>
-  <text x="270" y="322" fill="#1d4ed8" font-size="11" font-weight="bold">Kit env (proxy-managed)</text>
-  <text x="270" y="342" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">CLAUDE_CODE_USE_BEDROCK=1</text>
-  <text x="270" y="360" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">AWS_REGION=ap-southeast-2</text>
-  <text x="270" y="378" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">ANTHROPIC_DEFAULT_OPUS_MODEL=</text>
-  <text x="282" y="394" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">au.anthropic.claude-opus-5</text>
-  <text x="270" y="412" fill="#b42318" font-size="10.5" font-family="Menlo, Consolas, monospace">AWS_BEARER_TOKEN_BEDROCK=proxy-managed</text>
+  <rect x="252" y="306" width="298" height="122" rx="10" fill="#ffffff" stroke="#bcd6f5"/>
+  <text x="266" y="328" fill="#1d4ed8" font-size="11" font-weight="bold">Kit env (proxy-managed)</text>
+  <text x="266" y="348" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">CLAUDE_CODE_USE_BEDROCK=1</text>
+  <text x="266" y="366" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">AWS_REGION=ap-southeast-2</text>
+  <text x="266" y="384" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">ANTHROPIC_DEFAULT_OPUS_MODEL=</text>
+  <text x="278" y="400" fill="#0f2a4a" font-size="10.5" font-family="Menlo, Consolas, monospace">au.anthropic.claude-opus-5</text>
+  <text x="266" y="418" fill="#b42318" font-size="10.5" font-family="Menlo, Consolas, monospace">AWS_BEARER_TOKEN_BEDROCK=proxy-managed</text>
 
-  <!-- Network policy -->
-  <rect x="610" y="86" width="200" height="64" rx="10" fill="#ffffff" stroke="#bcd6f5"/>
-  <text x="710" y="112" text-anchor="middle" fill="#0f2a4a" font-size="13" font-weight="bold">Network policy (allow)</text>
-  <text x="710" y="132" text-anchor="middle" fill="#33475b" font-size="10.5">bedrock-runtime · bedrock</text>
+  <!-- Network policy (top-left feeder) -->
+  <rect x="600" y="96" width="150" height="66" rx="10" fill="#ffffff" stroke="#bcd6f5"/>
+  <text x="675" y="124" text-anchor="middle" fill="#0f2a4a" font-size="12.5" font-weight="bold">Network policy</text>
+  <text x="675" y="143" text-anchor="middle" fill="#33475b" font-size="10">bedrock-runtime · bedrock</text>
 
-  <!-- Secrets -->
-  <rect x="610" y="170" width="200" height="64" rx="10" fill="#ffffff" stroke="#bcd6f5"/>
-  <text x="710" y="196" text-anchor="middle" fill="#0f2a4a" font-size="13" font-weight="bold">Secrets</text>
-  <text x="710" y="216" text-anchor="middle" fill="#33475b" font-size="10.5">aws-bedrock key (host keychain)</text>
+  <!-- Secrets (top-right feeder) -->
+  <rect x="762" y="96" width="140" height="66" rx="10" fill="#ffffff" stroke="#bcd6f5"/>
+  <text x="832" y="124" text-anchor="middle" fill="#0f2a4a" font-size="12.5" font-weight="bold">Secrets</text>
+  <text x="832" y="143" text-anchor="middle" fill="#33475b" font-size="10">aws-bedrock key</text>
 
   <!-- sbx proxy -->
-  <rect x="610" y="286" width="200" height="96" rx="12" fill="#e8f1fe" stroke="#9dc0ef" stroke-width="1.5"/>
-  <text x="710" y="318" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="bold">sbx network proxy</text>
-  <text x="710" y="340" text-anchor="middle" fill="#0f2a4a" font-size="11.5">credential injection</text>
-  <text x="710" y="358" text-anchor="middle" fill="#0f2a4a" font-size="11.5">+ egress allowlist</text>
+  <rect x="636" y="250" width="210" height="96" rx="12" fill="#e8f1fe" stroke="#9dc0ef" stroke-width="1.5"/>
+  <text x="741" y="284" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="bold">sbx network proxy</text>
+  <text x="741" y="306" text-anchor="middle" fill="#0f2a4a" font-size="11.5">credential injection</text>
+  <text x="741" y="324" text-anchor="middle" fill="#0f2a4a" font-size="11.5">+ egress allowlist</text>
 
-  <!-- arrows into proxy -->
-  <path d="M690,150 L690,284" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
-  <path d="M735,234 L735,284" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <!-- feeder arrows: converge on proxy top, clear of both feeder boxes -->
+  <path d="M690,162 L712,248" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M820,162 L774,248" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
 
-  <!-- agent request -> proxy -->
-  <path d="M572,250 L606,300" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
-  <text x="560" y="238" fill="#2563eb" font-size="10">request (Bearer: proxy-managed)</text>
+  <!-- sandbox -> proxy (horizontal, label clear above) -->
+  <text x="599" y="290" text-anchor="middle" fill="#2563eb" font-size="10">request</text>
+  <path d="M566,300 L632,300" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
 
-  <!-- proxy -> AWS (crosses host boundary) -->
-  <path d="M810,326 L868,250" stroke="#0972d3" stroke-width="2.6" fill="none" marker-end="url(#arrowBig)"/>
-  <text x="812" y="300" fill="#0972d3" font-size="10.5" font-weight="bold">Bearer «real key»</text>
+  <!-- proxy -> AWS (horizontal, crosses host boundary, label clear above) -->
+  <text x="887" y="288" text-anchor="middle" fill="#0972d3" font-size="10.5" font-weight="bold">Bearer «key»</text>
+  <path d="M846,300 L928,300" stroke="#0972d3" stroke-width="2.6" fill="none" marker-end="url(#arrowBig)"/>
 
   <!-- ===== AWS Bedrock (external) ===== -->
-  <rect x="872" y="120" width="224" height="300" rx="16" fill="#eef5ff" stroke="#0972d3" stroke-width="2"/>
-  <text x="984" y="150" text-anchor="middle" fill="#0972d3" font-size="15" font-weight="bold">AWS Bedrock</text>
-  <text x="984" y="170" text-anchor="middle" fill="#0f2a4a" font-size="11">ap-southeast-2 (Sydney)</text>
+  <rect x="934" y="150" width="222" height="300" rx="16" fill="#eef5ff" stroke="#0972d3" stroke-width="2"/>
+  <text x="1045" y="182" text-anchor="middle" fill="#0972d3" font-size="15" font-weight="bold">AWS Bedrock</text>
+  <text x="1045" y="202" text-anchor="middle" fill="#0f2a4a" font-size="11">ap-southeast-2 (Sydney)</text>
 
-  <rect x="892" y="186" width="184" height="58" rx="8" fill="#ffffff" stroke="#9dc0ef"/>
-  <text x="984" y="210" text-anchor="middle" fill="#0f2a4a" font-size="12.5" font-weight="bold">bedrock-runtime</text>
-  <text x="984" y="228" text-anchor="middle" fill="#33475b" font-size="10">InvokeModel (data plane)</text>
+  <rect x="954" y="218" width="182" height="56" rx="8" fill="#ffffff" stroke="#9dc0ef"/>
+  <text x="1045" y="242" text-anchor="middle" fill="#0f2a4a" font-size="12.5" font-weight="bold">bedrock-runtime</text>
+  <text x="1045" y="260" text-anchor="middle" fill="#33475b" font-size="10">InvokeModel (data plane)</text>
 
-  <rect x="892" y="256" width="184" height="58" rx="8" fill="#ffffff" stroke="#9dc0ef"/>
-  <text x="984" y="280" text-anchor="middle" fill="#0f2a4a" font-size="12.5" font-weight="bold">bedrock</text>
-  <text x="984" y="298" text-anchor="middle" fill="#33475b" font-size="10">inference profiles (control)</text>
+  <rect x="954" y="288" width="182" height="56" rx="8" fill="#ffffff" stroke="#9dc0ef"/>
+  <text x="1045" y="312" text-anchor="middle" fill="#0f2a4a" font-size="12.5" font-weight="bold">bedrock</text>
+  <text x="1045" y="330" text-anchor="middle" fill="#33475b" font-size="10">inference profiles (control)</text>
 
-  <rect x="892" y="326" width="184" height="66" rx="8" fill="#e8f1fe" stroke="#9dc0ef"/>
-  <text x="984" y="350" text-anchor="middle" fill="#0f2a4a" font-size="11.5" font-weight="bold">au.anthropic.claude-opus-5</text>
-  <text x="984" y="368" text-anchor="middle" fill="#33475b" font-size="9.5">AU geo profile</text>
-  <text x="984" y="382" text-anchor="middle" fill="#33475b" font-size="9.5">Sydney / Melbourne</text>
+  <rect x="954" y="358" width="182" height="66" rx="8" fill="#e8f1fe" stroke="#9dc0ef"/>
+  <text x="1045" y="382" text-anchor="middle" fill="#0f2a4a" font-size="11.5" font-weight="bold">au.anthropic.claude-opus-5</text>
+  <text x="1045" y="400" text-anchor="middle" fill="#33475b" font-size="9.5">AU geo profile</text>
+  <text x="1045" y="414" text-anchor="middle" fill="#33475b" font-size="9.5">Sydney / Melbourne</text>
 
-  <path d="M984,244 L984,254" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
-  <path d="M984,314 L984,324" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1045,274 L1045,286" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1045,344 L1045,356" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
 
   <!-- tagline -->
-  <text x="48" y="562" fill="#1d4ed8" font-size="14" font-weight="bold">The Amazon Bedrock API key never enters the sandbox.</text>
-  <text x="48" y="583" fill="#33475b" font-size="12">The sbx proxy injects it as a Bearer token only on the way out to bedrock-runtime (ap-southeast-2).</text>
+  <text x="48" y="592" fill="#1d4ed8" font-size="14" font-weight="bold">The Amazon Bedrock API key never enters the sandbox.</text>
+  <text x="48" y="612" fill="#33475b" font-size="12">The sbx proxy injects it as a Bearer token only on the way out to bedrock-runtime (ap-southeast-2).</text>
 </svg>
