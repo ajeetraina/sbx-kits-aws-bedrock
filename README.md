@@ -135,6 +135,4 @@ level), the kit's local allow rules for the Bedrock hosts may be held **inactive
 two `*.ap-southeast-2.amazonaws.com` hosts must be added to the **org** allowlist
 for requests to leave the proxy.
 
-## License
 
-Apache-2.0.
