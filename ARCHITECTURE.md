@@ -7,8 +7,10 @@ requests to the Bedrock data-plane host.
 
 ![AWS Bedrock sbx kit architecture](images/architecture.png)
 
+*High-resolution vector: [images/architecture.svg](images/architecture.svg).*
+
 <details>
-<summary>Mermaid source (editable)</summary>
+<summary>Mermaid source (schematic, editable)</summary>
 
 ```mermaid
 flowchart LR
