@@ -5,6 +5,11 @@ Amazon Bedrock API key never enters the sandbox: it stays in the host keychain
 and the sbx **network proxy** injects it as a `Bearer` token only on outbound
 requests to the Bedrock data-plane host.
 
+![AWS Bedrock sbx kit architecture](images/architecture.png)
+
+<details>
+<summary>Mermaid source (editable)</summary>
+
 ```mermaid
 flowchart LR
     subgraph HOST["Host machine"]
@@ -39,6 +44,8 @@ flowchart LR
     class KC,BIND secret;
     class RT,CP,MODEL,AWS aws;
 ```
+
+</details>
 
 ## Flow
 
