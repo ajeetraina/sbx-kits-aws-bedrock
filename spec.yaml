@@ -1,10 +1,22 @@
 ## Sandbox mixin kit: AWS Bedrock access for Claude Code
 ## Experimental kit format (docs.docker.com/ai/sandboxes/customize/kits/)
+##
+## Scope note: this kit adds ONLY Amazon Bedrock. OpenAI and Anthropic are
+## already provided natively by the sandbox base agent (they are built-in sbx
+## services) - a kit cannot redeclare them (the daemon rejects a credential
+## "defined in both" the agent and the kit), and it does not need to: just
+## `sbx secret set openai` / `sbx secret set anthropic` and they work out of the
+## box. Bedrock is the one backend the base does NOT wire up, so it is all this
+## kit contributes.
+schemaVersion: "2"
 kind: mixin
 name: bedrock
-description: >
-  Adds AWS Bedrock access (Anthropic models via Amazon Bedrock) to the
-  Claude Code sandbox agent, authenticated with an Amazon Bedrock API key.
+version: "1.0.0"
+displayName: AWS Bedrock (Anthropic models via Amazon Bedrock)
+description: "Adds AWS Bedrock access (Anthropic models via Amazon Bedrock) to the Claude Code sandbox agent, authenticated with an Amazon Bedrock API key. The key never enters the sandbox - the sbx proxy injects it as a Bearer token on requests to bedrock-runtime. Store it with: sbx secret set aws-bedrock. (OpenAI/Anthropic are already native - this kit does not touch them.)"
+sourceURL: https://github.com/ajeetraina/sbx-kits-aws-bedrock
+licenses:
+  - Apache-2.0
 
 environment:
   variables:
@@ -12,7 +24,7 @@ environment:
     CLAUDE_CODE_USE_BEDROCK: "1"
     # Pins the `opus` alias so a shared kit doesn't silently drift to a new
     # default model. au.anthropic.claude-opus-5 is the AU geo cross-region
-    # inference profile (per AWS's Claude Opus 5 model card) — ap-southeast-2
+    # inference profile (per AWS's Claude Opus 5 model card) - ap-southeast-2
     # has no in-region on-demand profile for this model, and Claude Code's
     # own region->prefix default for ap-* regions (apac.) does NOT match an
     # existing profile for Opus 5, so this must be pinned explicitly rather
@@ -23,24 +35,36 @@ environment:
 # --- AWS Bedrock authentication ----------------------------------------------
 # AWS SSO cannot work in this kit format: there's no interactive/browser auth
 # and no way to mount host files (e.g. ~/.aws/sso/cache) into the sandbox.
-# Amazon Bedrock API keys are the documented fit instead — Claude Code
-# accepts one natively as a bearer token (AWS_BEARER_TOKEN_BEDROCK), which
-# maps directly onto this kit's proxy-managed credential injection below:
-# the sandbox only ever sees the "proxy-managed" sentinel; the real key is
-# injected by the sandbox's network proxy on the way out.
+# Amazon Bedrock API keys are the documented fit instead - Claude Code accepts
+# one natively as a bearer token (AWS_BEARER_TOKEN_BEDROCK), which maps directly
+# onto this kit's proxy-managed credential injection below: the sandbox only
+# ever sees the "proxy-managed" sentinel; the real key is injected by the
+# sandbox's network proxy on the way out.
+#
+# The service is named "aws-bedrock" (a custom name) rather than the built-in
+# "bedrock" on purpose: it is collision-proof against any bedrock credential a
+# future base agent might define, and it pins injection to the exact regional
+# data-plane host below.
 #
 # Setup (one-time, on your AWS account):
 #   1. Bedrock console -> Model catalog -> enable the Anthropic models you need.
 #   2. Bedrock console -> API keys -> generate a long-term (or short-term) key.
-#   3. Register that key as this kit's "aws-bedrock" credential (check your
-#      Docker Sandboxes credential-management docs/UI for the current
-#      mechanism — there's no `docker sandbox` CLI on this machine's Docker
-#      Desktop 4.87.0, so this step wasn't runnable/testable locally).
-#   4. Confirm the IAM principal behind the key can: bedrock:InvokeModel,
+#   3. Store it as this kit's credential:   sbx secret set aws-bedrock
+#   4. Authorize injection with a binding for the regional data-plane host (the
+#      stored secret alone is not enough - the proxy needs a binding to use it).
+#      Interactive `sbx run` will offer to create it; or add to
+#      ~/.config/sbx/credentials.yaml under `bindings:`:
+#          aws-bedrock:
+#              apiKey:
+#                  domains:
+#                      - bedrock-runtime.ap-southeast-2.amazonaws.com
+#   5. Confirm the IAM principal behind the key can: bedrock:InvokeModel,
 #      bedrock:InvokeModelWithResponseStream, bedrock:ListInferenceProfiles,
 #      bedrock:GetInferenceProfile.
 credentials:
   - service: aws-bedrock
+    description: "Amazon Bedrock API key (Bedrock console -> API keys)"
+    required: true
     apiKey:
       name: AWS_BEARER_TOKEN_BEDROCK
       proxyManaged: true
@@ -60,17 +84,21 @@ agentInstructions:
   content: |
     AWS Bedrock access is configured for the ap-southeast-2 (Sydney) region,
     pinned to Claude Opus 5 via the AU geo inference profile
-    (au.anthropic.claude-opus-5) — requests stay within Australia (Sydney
+    (au.anthropic.claude-opus-5) - requests stay within Australia (Sydney
     or Melbourne), since ap-southeast-2 has no in-region on-demand profile
     for this model and the geo profile is required, not optional.
 
     Auth is an Amazon Bedrock API key (AWS_BEARER_TOKEN_BEDROCK), injected
-    as a Bearer token by the sandbox proxy — no AWS SSO, no AWS CLI, no
+    as a Bearer token by the sandbox proxy - no AWS SSO, no AWS CLI, no
     SigV4 signing inside the sandbox.
+
+    Scope: this kit only wires up Bedrock. OpenAI and Anthropic direct are
+    already native to the sandbox (sbx secret set openai / anthropic) and are
+    not affected by this kit.
 
     Before first real use, confirm in the target AWS account: Anthropic
     models are enabled in the Bedrock console, the API key's IAM principal
     has bedrock:InvokeModel[WithResponseStream] and
     bedrock:{List,Get}InferenceProfile, and au.anthropic.claude-opus-5 is
     actually enabled (`aws bedrock list-inference-profiles --region
-    ap-southeast-2`) — Bedrock returns an HTTP 400 for a disabled profile.
+    ap-southeast-2`) - Bedrock returns an HTTP 400 for a disabled profile.
