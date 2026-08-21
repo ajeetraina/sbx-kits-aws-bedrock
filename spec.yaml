@@ -11,6 +11,12 @@
 schemaVersion: "2"
 kind: mixin
 name: bedrock
+# This kit injects Claude-Code-specific config (CLAUDE_CODE_USE_BEDROCK,
+# ANTHROPIC_DEFAULT_OPUS_MODEL) that is meaningless to other agents, so pin the
+# base-agent affinity: composing it onto a non-claude agent is a hard error
+# rather than a silently nonsensical sandbox.
+requires:
+  agent: claude
 version: "1.0.0"
 displayName: AWS Bedrock (Anthropic models via Amazon Bedrock)
 description: "Adds AWS Bedrock access (Anthropic models via Amazon Bedrock) to the Claude Code sandbox agent, authenticated with an Amazon Bedrock API key. The key never enters the sandbox - the sbx proxy injects it as a Bearer token on requests to bedrock-runtime. Store it with: sbx secret set aws-bedrock. (OpenAI/Anthropic are already native - this kit does not touch them.)"
@@ -66,8 +72,10 @@ credentials:
     description: "Amazon Bedrock API key (Bedrock console -> API keys)"
     required: true
     apiKey:
+      # proxy-managed is implicit in v2: the engine sets AWS_BEARER_TOKEN_BEDROCK
+      # to the literal `proxy-managed` sentinel in-container and the proxy swaps
+      # in the real key on the wire. (The v1 `proxyManaged` flag was removed.)
       name: AWS_BEARER_TOKEN_BEDROCK
-      proxyManaged: true
       inject:
         - domain: bedrock-runtime.ap-southeast-2.amazonaws.com
           header: Authorization
