@@ -2,7 +2,7 @@
 
 A standalone [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) kit
 (`kind: mixin`, **Schema v2**) that gives the Claude Code sandbox agent access to
-**Amazon Bedrock** — Anthropic models served through AWS — authenticated with an
+**Amazon Bedrock** - Anthropic models served through AWS - authenticated with an
 **Amazon Bedrock API key**. The key is **proxy-managed**: it never enters the
 sandbox. You store it once on the host and the sbx proxy injects it as a
 `Bearer` token only on outbound requests to the Bedrock data-plane host.
@@ -13,7 +13,7 @@ hosts through the sandbox firewall, and inject the API key at the proxy. No AWS
 SSO, no AWS CLI, no SigV4 signing inside the sandbox.
 
 > **Scope:** this kit adds **only** Bedrock. OpenAI and Anthropic (direct) are
-> already built-in sbx services on the base agent — a kit cannot redeclare them
+> already built-in sbx services on the base agent - a kit cannot redeclare them
 > (the daemon rejects a credential *"defined in both"* the agent and the kit),
 > and it doesn't need to: just `sbx secret set openai` / `sbx secret set
 > anthropic`. Bedrock is the one backend the base does not wire up.
@@ -36,31 +36,31 @@ Full walk-through and the editable vector/Mermaid source: **[ARCHITECTURE.md](AR
 | Piece | Value |
 |-------|-------|
 | Region | `ap-southeast-2` (Sydney) |
-| Model (opus alias) | `au.anthropic.claude-opus-5` — AU geo cross-region inference profile |
+| Model (opus alias) | `au.anthropic.claude-opus-5` - AU geo cross-region inference profile |
 | Credential | `aws-bedrock` → `AWS_BEARER_TOKEN_BEDROCK`, injected as `Authorization: Bearer <key>` |
 | Egress allow | `bedrock-runtime.ap-southeast-2.amazonaws.com` (data plane), `bedrock.ap-southeast-2.amazonaws.com` (control plane) |
 | Env | `CLAUDE_CODE_USE_BEDROCK=1`, `AWS_REGION=ap-southeast-2`, `ANTHROPIC_DEFAULT_OPUS_MODEL=au.anthropic.claude-opus-5` |
 
 `au.anthropic.claude-opus-5` is pinned explicitly because `ap-southeast-2` has no
 in-region on-demand profile for Opus 5, and Claude Code's own region→prefix
-default (`apac.`) does not match an existing profile for this model — the AU geo
+default (`apac.`) does not match an existing profile for this model - the AU geo
 profile is required, not optional. Traffic stays within Australia (Sydney or
 Melbourne).
 
 ## Prerequisites
 
-- The [`sbx` CLI](https://docs.docker.com/ai/sandboxes/) (v0.38+ — Schema v2 is
+- The [`sbx` CLI](https://docs.docker.com/ai/sandboxes/) (v0.38+ - Schema v2 is
   the default grammar).
 - An AWS account with **Amazon Bedrock** enabled and the Anthropic models you
   need turned on (Bedrock console → Model catalog).
-- An **Amazon Bedrock API key** (Bedrock console → API keys — long- or
+- An **Amazon Bedrock API key** (Bedrock console → API keys - long- or
   short-term). Its IAM principal must allow: `bedrock:InvokeModel`,
   `bedrock:InvokeModelWithResponseStream`, `bedrock:ListInferenceProfiles`,
   `bedrock:GetInferenceProfile`.
 
 ## Setup
 
-1. **Enable the models** — Bedrock console → Model catalog → enable the Anthropic
+1. **Enable the models** - Bedrock console → Model catalog → enable the Anthropic
    models you need in `ap-southeast-2`.
 
 2. **Store the API key** on the host (it stays in the host keychain):
@@ -69,7 +69,7 @@ Melbourne).
    sbx secret set aws-bedrock          # paste the Bedrock API key when prompted
    ```
 
-3. **Authorize injection with a binding.** A stored secret alone is not injected —
+3. **Authorize injection with a binding.** A stored secret alone is not injected -
    the proxy needs a binding for the regional data-plane host. Interactive
    `sbx run` offers to create it; or add it to `~/.config/sbx/credentials.yaml`:
 
@@ -101,7 +101,7 @@ sbx run claude --kit .
 sbx run claude --kit git+https://github.com/ajeetraina/sbx-kits-aws-bedrock.git
 ```
 
-Inside the sandbox, Claude Code is already pointed at Bedrock — nothing else to
+Inside the sandbox, Claude Code is already pointed at Bedrock - nothing else to
 set. Verify the wiring:
 
 ```bash
@@ -124,7 +124,7 @@ sbx kit inspect .      # Schema: v2 | Network: 2 allow | Credentials: 1
 The kit targets Sydney by default. To use another region, change **all four**
 region-bound values so they stay consistent: `AWS_REGION`, the two egress hosts
 under `permissions.network.allow`, the credential `inject[].domain`, and the
-binding domain — plus `ANTHROPIC_DEFAULT_OPUS_MODEL` to a profile that exists in
+binding domain - plus `ANTHROPIC_DEFAULT_OPUS_MODEL` to a profile that exists in
 that region (check `aws bedrock list-inference-profiles --region <region>`).
 
 ## Note on managed / governed hosts
